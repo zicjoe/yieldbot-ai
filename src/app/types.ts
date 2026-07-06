@@ -155,6 +155,39 @@ export type ExecutionProofResult = {
   confirmed: boolean;
 };
 
+
+export type Magen3Agent = {
+  id: string;
+  name: string;
+  type?: string;
+  purpose?: string;
+  permissionLevel?: string;
+  status?: string;
+  ownerWalletAddress?: string;
+  createdAt?: string;
+};
+
+export type Magen3Policy = {
+  id: string;
+  name: string;
+  agentId: string;
+  status?: string;
+  maxTransaction?: number;
+  dailyLimit?: number;
+  approvalThreshold?: number;
+  trustedContracts?: string[];
+  blockedActions?: string[];
+  riskMode?: string;
+  ownerWalletAddress?: string;
+};
+
+export type Magen3Bootstrap = {
+  agents?: Magen3Agent[];
+  policies?: Magen3Policy[];
+  auditLogs?: AuditLog[];
+  dashboardStats?: Record<string, unknown>;
+};
+
 export type WalletConnection = {
   publicKey: string;
   providerName: "Casper Wallet";
